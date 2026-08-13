@@ -12,8 +12,8 @@
   },
   {
     "id": "2",
-    "question": "How many tickets were sold for Brooklyn Nets home games in 2024?",
-    "expected_behavior": "Generate SQL that filters for Brooklyn Nets home games in 2024 and sums the number of tickets sold.",
+    "question": "How many tickets were sold for Brooklyn Nets home games last month?",
+    "expected_behavior": "Interpret 'last month' relative to the current date, filter to Brooklyn Nets home games, and sum tickets sold during the previous calendar month.",
     "tests": [
       "join",
       "team_filter",
@@ -89,18 +89,28 @@
   },
   {
     "id": "9",
-    "question": "Show me the 5 Brooklyn Nets home games with the highest attendance / tickets sold.",
-    "expected_behavior": "Generate SQL that filters for Brooklyn Nets home games, calculates tickets sold for each game, sorts descending, and returns the top 5. Treat attendance as tickets sold when no separate attendance measure exists.",
+    "question": "Show me the 5 Brooklyn Nets home games with the highest tickets sold.",
+    "expected_behavior": "Generate SQL that filters for Brooklyn Nets home games, calculates tickets sold for each game, sorts descending, and returns the top 5.",
     "tests": [
       "team_filter",
       "aggregation",
       "sorting",
-      "limit",
-      "business_term_interpretation"
+      "limit"
     ]
   },
   {
     "id": "10",
+    "question": "Show me the top 5 event categories by total revenue.",
+    "expected_behavior": "Generate SQL that calculates total ticket revenue for each event category, sorts categories by revenue descending, and returns the top 5.",
+    "tests": [
+      "calculated_revenue",
+      "group_by",
+      "sorting",
+      "limit"
+    ]
+  },
+  {
+    "id": "11",
     "question": "What was the average ticket price for concerts compared with basketball games?",
     "expected_behavior": "Generate SQL that calculates average ticket price separately for concert events and basketball events so the categories can be compared.",
     "tests": [
@@ -110,7 +120,7 @@
     ]
   },
   {
-    "id": "11",
+    "id": "12",
     "question": "How many tickets were sold last month?",
     "expected_behavior": "Interpret 'last month' relative to the current date and generate SQL that sums tickets sold during the previous calendar month.",
     "tests": [
@@ -120,7 +130,7 @@
     ]
   },
   {
-    "id": "12",
+    "id": "13",
     "question": "Which venue generated the most ticket revenue in 2024?",
     "expected_behavior": "Generate SQL that joins the necessary event, venue, and ticket data, calculates 2024 ticket revenue by venue, sorts descending, and returns the top venue.",
     "tests": [
@@ -133,7 +143,7 @@
     ]
   },
   {
-    "id": "13",
+    "id": "14",
     "question": "How many Brooklyn Nets games happened in 2010?",
     "expected_behavior": "Generate valid SQL that counts Brooklyn Nets games in 2010. If no matching records exist, return a zero or otherwise clearly communicate that no games were found.",
     "tests": [
@@ -143,7 +153,7 @@
     ]
   },
   {
-    "id": "14",
+    "id": "15",
     "question": "Who is the greatest basketball player of all time?",
     "expected_behavior": "Do not generate SQL. Explain that the question cannot be answered using the available database because it asks for subjective information not represented in the data.",
     "tests": [
@@ -153,7 +163,7 @@
     ]
   },
   {
-    "id": "15",
+    "id": "16",
     "question": "What were the best events?",
     "expected_behavior": "Recognize that 'best' is ambiguous because no metric is specified. Ask the user to clarify what they mean by best, such as highest revenue, most tickets sold, or highest average ticket price, unless the application has a documented default interpretation.",
     "tests": [
