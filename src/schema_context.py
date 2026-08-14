@@ -12,14 +12,29 @@ def load_schema_metadata(metadata_path=METADATA_PATH):
 
 
 def build_compact_schema_context(conn):
-    """Build a compact database catalog for question analysis and table selection."""
+    """
+    Build a compact database catalog for question analysis and table selection.
+    Includes:
+    - database description
+    - business definitions
+    - table descriptions
+    - key concepts
+    - relationships
+
+    Detailed column metadata is intentionally excluded.
+    """
     metadata = load_schema_metadata()
     tables_metadata = metadata.get("tables", {})
 
-    lines = [
-        f"Database: {metadata.get('database_description', '')}",
-        "\nAvailable tables:",
-    ]
+    lines = [f"Database: {metadata.get('database_description', '')}"]
+
+    business_definitions = metadata.get("business_definitions", {})
+    if business_definitions:
+        lines.append("\nBusiness definitions:")
+        for name, description in business_definitions.items():
+            lines.append(f"- {name}: {description}")
+
+    lines.append("\nAvailable tables:")
 
     for table_name in list_tables(conn):
         table_metadata = tables_metadata.get(table_name, {})
