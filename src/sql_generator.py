@@ -4,10 +4,9 @@ from openai import OpenAI
 from pydantic import BaseModel, Field
 
 from src.config.model_config import SQL_GENERATOR_LLM
+from src.config.openai_key import get_openai_api_key
 
-load_dotenv()
-
-client = OpenAI()
+client = OpenAI(api_key=get_openai_api_key())
 
 # TO DO: Move all pydantic models elsewhere
 class SQLGeneration(BaseModel):

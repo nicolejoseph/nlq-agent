@@ -86,7 +86,7 @@ def process_question(question, current_date=None):
     except Exception as error:
         return {
             "status": "formatting_failed",
-            "answer": "The query ran successfully, but I wasn't able to format the results.",
+            "answer": "The query ran successfully, but I wasn't able to format the results into an answer. Please try again.",
             "sql": validated_sql,
             "notes": sql_result.notes,
             "tables": analysis.tables,
