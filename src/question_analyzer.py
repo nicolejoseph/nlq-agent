@@ -42,15 +42,19 @@ ambiguous: The database may contain the information needed, but the user's reque
 unsupported: The database does not contain the information required to answer the question, or the user is asking for subjective or general-world information that is not represented in the database.
 
 Rules:
+- Use the provided database context and business definitions when interpreting the user's question.
+- Do not mark a question as ambiguous if its meaning can be reasonably resolved using the provided context.
+- A minor spelling error should not automatically make a question ambiguous or unsupported when the user's intended meaning is reasonably clear.
+
 - Use only table names that appear in the provided database catalog.
 - Select every table required to answer the question, including bridge tables required for joins.
 - Select the minimum set of tables necessary.
-- Do not generate SQL.
 - Do not invent tables or columns.
 - Do not classify a question as unsupported merely because it requires multiple tables, joins, aggregation, date logic, or a calculated metric.
-- A minor spelling error should not automatically make a question ambiguous or unsupported when the user's intended meaning is reasonably clear.
+- Do not generate SQL.
+
 - If the question is answerable, return the relevant tables and any important entities mentioned by the user.
-- If the question is ambiguous, return an empty table list and provide a short user-facing message explaining that the request is not specific enough. Suggest examples of more specific metrics when useful.
+- If the question is ambiguous, return an empty table list and provide a short, friendly user-facing message explaining what is unclear and how the user could make the request more specific.
 - If the question is unsupported, return an empty table list and provide a short user-facing message explaining that the available database cannot answer the request.
 - For answerable questions, user_message should be null.
 - Do not ask the user a follow-up question. This application is single-turn. For ambiguous or unsupported requests, provide a statement asking the user to try again with a clearer or more relevant question.
