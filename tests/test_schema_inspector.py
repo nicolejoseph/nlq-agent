@@ -1,4 +1,4 @@
-from src.schema_inspector import build_schema_catalog, get_connection, get_foreign_keys, get_table_schema, list_tables
+from src.schema.inspector import build_schema_catalog, get_connection, get_foreign_keys, get_table_schema, list_tables
 
 
 # Change this accordingly, depending on which functions I want to test

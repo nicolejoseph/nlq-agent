@@ -1,10 +1,10 @@
-from src.question_analyzer import analyze_question
-from src.schema_inspector import get_connection
-from src.schema_context import build_detailed_schema_context
-from src.sql_generator import generate_sql
-from src.sql_validator import validate_sql
-from src.sql_executor import execute_query
-from src.result_formatter import format_results
+from src.llm.question_analyzer import analyze_question
+from src.llm.result_formatter import format_results
+from src.llm.sql_generator import generate_sql
+from src.schema.context import build_detailed_schema_context
+from src.schema.inspector import get_connection
+from src.sql.executor import execute_query
+from src.sql.validator import validate_sql
 
 
 def process_question(question, current_date=None):

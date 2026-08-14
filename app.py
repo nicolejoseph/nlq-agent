@@ -1,6 +1,7 @@
 import streamlit as st
-from nlq_pipeline import process_question
-from config.openai_key import get_openai_api_key
+
+from src.config.openai_key import get_openai_api_key
+from src.nlq_pipeline import process_question
 
 AVATARS = {"assistant": "🤖", "user": "👤"}
 
@@ -113,7 +114,7 @@ def main():
     )
 
     # ---------------------------------------------------------
-    # Chat history for display only. 
+    # Chat history for display only.
     # ---------------------------------------------------------
     if "messages" not in st.session_state:
         st.session_state.messages = [

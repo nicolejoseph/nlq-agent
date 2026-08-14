@@ -1,8 +1,9 @@
 import json
 from pathlib import Path
-from src.schema_inspector import get_foreign_keys, get_table_schema, list_tables
 
-METADATA_PATH = Path(__file__).resolve().parent / "config" / "schema_metadata.json"
+from src.schema.inspector import get_foreign_keys, get_table_schema, list_tables
+
+METADATA_PATH = Path(__file__).resolve().parent / "metadata.json"
 
 
 def load_schema_metadata(metadata_path=METADATA_PATH):

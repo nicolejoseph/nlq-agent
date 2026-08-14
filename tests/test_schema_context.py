@@ -1,5 +1,5 @@
-from src.schema_context import build_compact_schema_context, build_detailed_schema_context
-from src.schema_inspector import get_connection
+from src.schema.context import build_compact_schema_context, build_detailed_schema_context
+from src.schema.inspector import get_connection
 
 
 def main():

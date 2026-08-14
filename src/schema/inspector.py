@@ -1,7 +1,7 @@
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent / "data" / "ticketing.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "data" / "ticketing.db"
 
 
 def get_connection(db_path=DB_PATH):

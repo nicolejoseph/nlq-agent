@@ -1,5 +1,5 @@
-from src.schema_inspector import get_connection
-from src.sql_validator import validate_sql
+from src.schema.inspector import get_connection
+from src.sql.validator import validate_sql
 
 TEST_QUERIES = [
     {
