@@ -1,5 +1,6 @@
 import streamlit as st
 from nlq_pipeline import process_question
+from config.openai_key import get_openai_api_key
 
 AVATARS = {"assistant": "🤖", "user": "👤"}
 
@@ -76,6 +77,11 @@ def render_assistant_message(message):
 
 def main():
     st.set_page_config(page_title="Natural Language Query Agent", page_icon="🔎", layout="centered")
+
+    if not get_openai_api_key():
+        st.error("OPENAI_API_KEY is not configured. Ensure it is added to Streamlit Cloud secrets.")
+        st.stop()
+
     set_styles()
 
     with st.sidebar:

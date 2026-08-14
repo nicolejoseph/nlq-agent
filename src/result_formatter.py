@@ -5,11 +5,9 @@ from openai import OpenAI
 from pydantic import BaseModel
 
 from src.config.model_config import RESPONSE_LLM
+from src.config.openai_key import get_openai_api_key
 
-load_dotenv()
-
-client = OpenAI()
-
+client = OpenAI(api_key=get_openai_api_key())
 
 # TO DO: Clean up code and move pydantic base models elsewhere
 class FormattedResponse(BaseModel):
