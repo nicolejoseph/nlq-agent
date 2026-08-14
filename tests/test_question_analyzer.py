@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from src.question_analyzer import analyze_question
+from src.llm.question_analyzer import analyze_question
 
 DATASET_PATH = Path(__file__).parent / "golden_dataset.json"
 

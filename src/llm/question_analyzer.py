@@ -1,14 +1,12 @@
-import os
 from typing import Literal, Self
 
-from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel, model_validator
 
 from src.config.model_config import ANALYZER_LLM
 from src.config.openai_key import get_openai_api_key
-from src.schema_context import build_compact_schema_context
-from src.schema_inspector import get_connection, list_tables
+from src.schema.context import build_compact_schema_context
+from src.schema.inspector import get_connection, list_tables
 
 client = OpenAI(api_key=get_openai_api_key())
 

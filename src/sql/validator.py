@@ -1,6 +1,7 @@
 import sqlite3
-from pydantic import BaseModel, Field
+
 import sqlglot
+from pydantic import BaseModel, Field
 from sqlglot import exp
 from sqlglot.errors import ParseError
 
