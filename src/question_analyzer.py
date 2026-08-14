@@ -1,9 +1,9 @@
 import os
-from typing import Literal
+from typing import Literal, Self
 
 from dotenv import load_dotenv
 from openai import OpenAI
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from src.config.model_config import ANALYZER_LLM
 from src.schema_context import build_compact_schema_context
@@ -23,6 +23,17 @@ class QuestionAnalysis(BaseModel):
     entities: list[str]
     reason: str
     user_message: str | None
+
+    @model_validator(mode="after")
+    def validate_status_fields(self) -> Self:
+        if self.status == "answerable":
+            if self.user_message is not None:
+                raise ValueError("user_message must be null when status is answerable.")
+        else:
+            if self.user_message is None or not self.user_message.strip():
+                raise ValueError("user_message must be provided when status is ambiguous or unsupported.")
+
+        return self
 
 
 # TO DO: Move this to a yaml file later

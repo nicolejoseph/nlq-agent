@@ -7,3 +7,4 @@ langchain-openai==1.1.12
 requests==2.33.0
 PyYAML==6.0.3
 protobuf>=3.20.0,<4.0.0
+sqlglot==30.17.0
