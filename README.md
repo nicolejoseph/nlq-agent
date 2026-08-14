@@ -141,6 +141,15 @@ This keeps the SQL generation context-focused and avoids sending unnecessary sch
 Business definitions such as ticket revenue, home-game semantics, and the difference between `event_date` and `sale_date` are maintained separately from the technical SQLite schema and added as contextual metadata when needed.
 
 
+## Error Handling
+The pipeline also returns stage specific outcomes rather than continuing after a failure:
+- **Ambiguous questions** return guidance asking the user to make the request more specific; no SQL is generated.
+- **Unsupported questions** explain that the available dataset cannot answer the request; no SQL is generated.
+- **Invalid generated SQL** is rejected before database execution.
+- **Execution or formatting errors** return a concise, user-friendly message.
+- **Empty results** are presented as no matching data rather than as an application error.
+
+
 ## Model / LLM Choices
 
 The application uses separate models for different pipeline responsibilities. Model configuration is centralized in `src/config/model_config.py`.
@@ -170,4 +179,10 @@ The evaluation spreadsheet includes:
 * SQL generator evaluation
 * SQL validation and execution testing
 * End to end application evaluation
+
+## Tradeoffs, Limitations & Future Improvements
+
+## Project Structure
+
+## Resources
 
