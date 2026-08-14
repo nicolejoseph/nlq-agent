@@ -1,38 +1,37 @@
 from src.question_analyzer import analyze_question
-from src.schema_context import build_detailed_schema_context
 from src.schema_inspector import get_connection
+from src.schema_context import build_detailed_schema_context
 from src.sql_generator import generate_sql
 from src.sql_validator import validate_sql
+from src.sql_executor import execute_query
+from src.result_formatter import format_results
 
 
 def process_question(question, current_date=None):
-    """
-    Run the NLQ pipeline through SQL validation.
-
-    SQL execution and response formatting will be added later.
-    """
+    """Run the complete Natural Language Query pipeline."""
     with get_connection() as conn:
-        # Step 1: Analyze the question and select tables.
+        # -----------------------------------------------------
+        # Step 1: Analyze question
+        # -----------------------------------------------------
         analysis = analyze_question(question, conn=conn)
 
-        # Stop early if the database cannot reliably answer the question.
         if analysis.status != "answerable":
             return {
                 "status": analysis.status,
-                "user_message": analysis.user_message,
-                "analysis_reason": analysis.reason,
-                "tables": [],
-                "generated_sql": None,
+                "answer": analysis.user_message,
                 "sql": None,
                 "notes": [],
-                "validation_errors": [],
-                "validation_warnings": [],
+                "tables": [],
             }
 
-        # Step 2: Load detailed schema only for the tables selected by the analyzer.
+        # -----------------------------------------------------
+        # Step 2: Retrieve detailed schema
+        # -----------------------------------------------------
         schema_context = build_detailed_schema_context(conn, analysis.tables)
 
-        # Step 3: Generate SQL.
+        # -----------------------------------------------------
+        # Step 3: Generate SQL
+        # -----------------------------------------------------
         sql_result = generate_sql(
             question=question,
             schema_context=schema_context,
@@ -40,36 +39,70 @@ def process_question(question, current_date=None):
         )
         generated_sql = sql_result.sql
 
-        # Step 4: Validate SQL.
+        # -----------------------------------------------------
+        # Step 4: Validate SQL
+        # -----------------------------------------------------
         validation = validate_sql(
             sql=generated_sql,
             allowed_tables=analysis.tables,
             conn=conn,
         )
 
-        # Stop if SQL validation fails.
         if not validation.is_valid:
             return {
                 "status": "validation_failed",
-                "user_message": "I wasn't able to generate a safe, valid query for that request.",
-                "analysis_reason": analysis.reason,
-                "tables": analysis.tables,
-                "generated_sql": generated_sql,
-                "sql": None,
+                "answer": "I wasn't able to generate a safe, valid query for that request. Please try again.",
+                "sql": generated_sql,
                 "notes": sql_result.notes,
+                "tables": analysis.tables,
                 "validation_errors": validation.errors,
-                "validation_warnings": validation.warnings,
             }
 
-        # SQL passed validation.
+        validated_sql = validation.sql
+
+        # -----------------------------------------------------
+        # Step 5: Execute SQL
+        # -----------------------------------------------------
+        try:
+            query_results = execute_query(conn, validated_sql)
+        except Exception as error:
+            return {
+                "status": "execution_failed",
+                "answer": "I wasn't able to run the generated query successfully. Please try again.",
+                "sql": validated_sql,
+                "notes": sql_result.notes,
+                "tables": analysis.tables,
+                "execution_error": str(error),
+            }
+
+    # ---------------------------------------------------------
+    # Step 6: Format results
+    # ---------------------------------------------------------
+    try:
+        formatted_response = format_results(
+            question=question,
+            query_results=query_results,
+        )
+    except Exception as error:
         return {
-            "status": "sql_validated",
-            "user_message": None,
-            "analysis_reason": analysis.reason,
-            "tables": analysis.tables,
-            "generated_sql": generated_sql,
-            "sql": validation.sql,
+            "status": "formatting_failed",
+            "answer": "The query ran successfully, but I wasn't able to format the results.",
+            "sql": validated_sql,
             "notes": sql_result.notes,
-            "validation_errors": [],
-            "validation_warnings": validation.warnings,
+            "tables": analysis.tables,
+            "query_results": query_results,
+            "formatting_error": str(error),
         }
+
+    # ---------------------------------------------------------
+    # Success
+    # ---------------------------------------------------------
+    return {
+        "status": "success",
+        "answer": formatted_response.answer,
+        "sql": validated_sql,
+        "notes": sql_result.notes,
+        "tables": analysis.tables,
+        "query_results": query_results,
+        "validation_warnings": validation.warnings,
+    }
