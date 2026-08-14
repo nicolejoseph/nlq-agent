@@ -141,6 +141,21 @@ This keeps the SQL generation context-focused and avoids sending unnecessary sch
 Business definitions such as ticket revenue, home-game semantics, and the difference between `event_date` and `sale_date` are maintained separately from the technical SQLite schema and added as contextual metadata when needed.
 
 
+## Model / LLM Choices
+
+The application uses separate models for different pipeline responsibilities. Model configuration is centralized in `src/config/model_config.py`.
+
+* **Question Analyzer:** `gpt-4o-mini`
+* **SQL Generator:** `gpt-5.6-terra`
+* **Result Formatter:** `gpt-4o-mini`
+
+`gpt-4o-mini` was selected for question analysis and response formatting because these are relatively constrained tasks where low latency and cost are more important than maximum reasoning capability. 
+
+`gpt-5.6-terra` is used for SQL generation because this stage requires stronger reasoning for generating accurate SQL across joins, aggregations, date filters, and business definitions requires stronger reasoning. This LLM has a large context window that would also make it suitable for more complex schema contexts.
+
+For this prototype's 3 table SQLite database, a smaller model could likely perform SQL generation adequately. I chose a stronger model to prioritize query accuracy during development and evaluation. In a production setting, I would benchmark multiple models against the golden dataset and select the smallest model that consistently meets the required accuracy, latency, and cost targets.
+
+
 ## LLM Testing & Evaluation
 
 I used a small golden dataset of representative user questions to test the NLQ pipeline incrementally, including question analysis, SQL generation, validation/execution, and the final user facing response.
