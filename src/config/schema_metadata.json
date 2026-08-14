@@ -1,0 +1,24 @@
+{
+  "database_description": "Synthetic sports and entertainment ticketing database.",
+  "business_definitions": {
+    "ticket_revenue": "Ticket revenue is quantity * unit_price.",
+    "average_ticket_price": "Average ticket price is SUM(quantity * unit_price) / SUM(quantity).",
+    "home_game": "A home game means the requested team appears in events.home_team.",
+    "event_date": "events.event_date is the date the event occurs.",
+    "sale_date": "ticket_sales.sale_date is the date the ticket purchase occurred."
+  },
+  "tables": {
+    "venues": {
+      "description": "Physical venues where sports and entertainment events are held.",
+      "key_concepts": ["venue name", "city", "state", "capacity"]
+    },
+    "events": {
+      "description": "Sports and entertainment events.",
+      "key_concepts": ["event name", "event date", "event category", "league", "home team", "away team"]
+    },
+    "ticket_sales": {
+      "description": "Ticket purchase records associated with events.",
+      "key_concepts": ["sale date", "tickets sold", "ticket quantity", "ticket price"]
+    }
+  }
+}
