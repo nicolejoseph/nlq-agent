@@ -34,7 +34,7 @@ def print_result(question, result, question_id=None):
     print(f"\nStatus: {result['status']}")
     print(f"Tables: {result['tables']}")
 
-    if result["status"] == "sql_generated":
+    if result["status"] == "sql_validated":
         print("\nGenerated SQL:")
         print(result["sql"])
 
