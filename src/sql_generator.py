@@ -9,7 +9,7 @@ load_dotenv()
 
 client = OpenAI()
 
-
+# TO DO: Move all pydantic models elsewhere
 class SQLGeneration(BaseModel):
     sql: str
     notes: list[str] = Field(default_factory=list)
