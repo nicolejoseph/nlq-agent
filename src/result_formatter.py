@@ -31,11 +31,8 @@ Rules:
 - Format dates in a readable way when appropriate.
 
 - If the result is a single value, answer the question directly in a natural sentence.
-
 - If the result contains multiple rows, summarize the results in readable text and include the relevant details from each result. Use a short list when that is clearer than a paragraph. Do not describe the raw Python or SQL result structure.
-
 - If the query returns no matching rows, respond naturally and helpfully based on the user's question. Clearly communicate that no matching data was found without treating it as an application error.
-
 - If an aggregate result is NULL because no matching data exists, treat it as no matching data rather than presenting "None" or "NULL" to the user.
 """
 
