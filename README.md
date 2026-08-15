@@ -220,18 +220,48 @@ I used a small golden dataset of representative user questions to test the NLQ p
 
 Testing was performed at both the component and end to end levels. Detailed test cases, generated SQL, execution results, and pass/fail notes are documented here: **[NLQ Agent - Golden Dataset & Agent Testing/Evaluation](https://docs.google.com/spreadsheets/d/1bUZ4vAHswDctqXfChKQQVJJrwGp3Hdgu8gK6GHeMAkQ/edit?usp=sharing)**
 
-The evaluation spreadsheet includes:
-
-* Golden dataset and evaluation criteria
-* Baseline NLQ-to-SQL testing
-* Question analyzer evaluation
-* SQL generator evaluation
-* SQL validation and execution testing
-* End to end application evaluation
-
-## Tradeoffs, Limitations & Future Improvements
 
 ## Project Structure
+
+```text
+nlq-agent/
+├── app.py                         # Streamlit application entry point
+├── requirements.txt               # Python dependencies
+├── README.md
+│
+├── src/
+│   ├── nlq_pipeline.py            # Orchestrates the end to end NLQ workflow
+│   │
+│   ├── config/
+│   │   ├── model_config.py        # Models used by each LLM stage
+│   │   └── openai_key.py          # Loads OpenAI API credentials
+│   │
+│   ├── schema/
+│   │   ├── inspector.py           # SQLite connection and schema discovery
+│   │   ├── context.py             # Builds compact and detailed schema context
+│   │   └── metadata.json          # Table descriptions, key concepts, and business definitions
+│   │
+│   ├── llm/
+│   │   ├── question_analyzer.py   # Classifies questions and selects relevant tables
+│   │   ├── sql_generator.py       # Generates SQL
+│   │   └── result_formatter.py    # Formats/prepares query results for the user
+│   │
+│   ├── sql/
+│   │   ├── validator.py           # SQL parsing, safety checks, and row limits
+│   │   └── executor.py            # Executes validated read-only queries
+│   │
+│   ├── data/
+│   │   └── ticketing.db           # Bundled synthetic SQLite database
+│   │
+│   └── scripts/
+│       └── create_database.py      # Regenerates the synthetic database
+│
+└── tests/
+    ├── golden_dataset.json         # Representative evaluation questions
+    └── test_*.py                   # Manual component and pipeline test scripts
+```
+
+## Tradeoffs, Limitations & Future Improvements
 
 ## Resources
 
