@@ -4,6 +4,55 @@ A Natural Language Query (NLQ) agent that allows non-technical users to query a 
 
 **Live Demo:** [Try the Streamlit app](https://nlq-agent-poc.streamlit.app/)
 
+## Local Setup
+
+**Prerequisites:** Python 3.10+, Git, and an OpenAI API key.
+
+**Tech stack:** Python, OpenAI API, SQLite, Streamlit, Pydantic, SQLGlot.
+
+1. Clone the repository and enter the project directory:
+
+2. Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate      # macOS/Linux
+# .venv\Scripts\activate       # Windows
+```
+
+3. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Create a `.env` file in the project root:
+
+```text
+OPENAI_API_KEY=sk-your-key-here
+```
+
+The key is loaded with `python-dotenv`. The `.env` file is gitignored and should not be committed. A single API key is used across all configured OpenAI models.
+
+5. Run the application:
+
+```bash
+streamlit run app.py
+```
+
+### Optional
+A pre-generated SQLite database is included at src/data/ticketing.db. To recreate the synthetic dataset locally, run:
+
+```bash
+python3 src/scripts/create_database.py
+```
+
+The `tests/` directory also contains lightweight test scripts used during development. These are manual checks rather than a formal `pytest` suite. They can be used as needed:
+
+```bash
+python3 tests/test_database.py
+```
+
 ## Architecture & Request Flow
 
 The application uses a modular, single turn pipeline that separates LLM based reasoning from deterministic database and safety operations.
