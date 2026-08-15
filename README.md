@@ -261,7 +261,20 @@ nlq-agent/
     └── test_*.py                   # Manual component and pipeline test scripts
 ```
 
-## Tradeoffs, Limitations & Future Improvements
+## Tradeoffs & Future Improvements
+This prototype prioritizes simplicity and testability over production scale complexity.
+
+- **Entity resolution:** Partial names are handled with case-insensitive substring matching (for example, "Nets" matching "Brooklyn Nets"). A production version could add aliases, fuzzy matching, and dynamic lookup of known database values.
+- **Result formatting:** A separate LLM call improves code readability but adds latency and cost; some formatting could be handled deterministically.
+- **SQL robustness:** Invalid SQL fails safely rather than using a repair/retry loop. Future versions could add limited retries and execution timeouts.
+- **Production controls and logging:** The current database is small, synthetic, static, and read-only. A production system would also need authentication/authorization, logging and tracing, stronger guardrails, and query cost controls for large data warehouses.
 
 ## Resources
+
+* **OpenAI models:** [https://developers.openai.com/api/docs/models/all](https://developers.openai.com/api/docs/models/all)
+* **GitHub Copilot:** used in VS Code as a coding assistant
+* **ChatGPT:** used to help brainstorm and generate the synthetic dataset
+* **Python sqlite3 documentation:** [https://docs.python.org/3/library/sqlite3.html](https://docs.python.org/3/library/sqlite3.html)
+* **SQLGlot documentation:** [https://sqlglot.com/sqlglot.html](https://sqlglot.com/sqlglot.html)
+* **Reference article:** [https://www.stackai.com/insights/how-to-build-ai-agents-that-query-sql-databases-in-natural-language](https://www.stackai.com/insights/how-to-build-ai-agents-that-query-sql-databases-in-natural-language)
 
